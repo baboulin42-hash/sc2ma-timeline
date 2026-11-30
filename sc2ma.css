@@ -2,3 +2,14 @@
 .tl-timenav {
     background-color: #E8E4DC !important;
 }
+
+/* Textes foncés des événements */
+.tl-slide:not(.tl-slide-titleslide) .tl-headline-date,
+.tl-slide:not(.tl-slide-titleslide) h2.tl-headline,
+.tl-slide:not(.tl-slide-titleslide) .tl-text-content,
+.tl-slide:not(.tl-slide-titleslide) .tl-text-content p,
+.tl-slide:not(.tl-slide-titleslide) .tl-caption,
+.tl-slide:not(.tl-slide-titleslide) .tl-credit {
+    color: #333333 !important;
+    text-shadow: none !important;
+}
