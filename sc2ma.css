@@ -1,15 +1,44 @@
-/* Fond de la frise chronologique SC2MA */
+
+/* =====================================
+   2 MINUTES D'ARRÊT - IDENTITÉ SC2MA
+   Palette bleue
+   ===================================== */
+
+/* NAVIGATION : bleu clair */
 .tl-timenav {
-    background-color: #E8E4DC !important;
+    background-color: #E7EDF7 !important;
 }
 
-/* Textes foncés des événements */
+/* DIAPOSITIVE D'OUVERTURE : bleu lumineux */
+.tl-slide.tl-slide-titleslide .tl-text,
+.tl-slide.tl-slide-titleslide .tl-media-content-container {
+    background-color: #5685E8 !important;
+}
+
+/* Textes de la diapositive d'ouverture : noirs */
+.tl-slide.tl-slide-titleslide .tl-headline-date,
+.tl-slide.tl-slide-titleslide h2.tl-headline,
+.tl-slide.tl-slide-titleslide .tl-text-content,
+.tl-slide.tl-slide-titleslide .tl-text-content p,
+.tl-slide.tl-slide-titleslide .tl-caption,
+.tl-slide.tl-slide-titleslide .tl-credit {
+    color: #101820 !important;
+    text-shadow: none !important;
+}
+
+/* ÉVÉNEMENTS : bleu profond */
+.tl-slide:not(.tl-slide-titleslide) .tl-text,
+.tl-slide:not(.tl-slide-titleslide) .tl-media-content-container {
+    background-color: #173B70 !important;
+}
+
+/* Textes des événements : blancs */
 .tl-slide:not(.tl-slide-titleslide) .tl-headline-date,
 .tl-slide:not(.tl-slide-titleslide) h2.tl-headline,
 .tl-slide:not(.tl-slide-titleslide) .tl-text-content,
 .tl-slide:not(.tl-slide-titleslide) .tl-text-content p,
 .tl-slide:not(.tl-slide-titleslide) .tl-caption,
 .tl-slide:not(.tl-slide-titleslide) .tl-credit {
-    color: #333333 !important;
+    color: #FFFFFF !important;
     text-shadow: none !important;
 }
