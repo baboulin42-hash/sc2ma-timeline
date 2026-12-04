@@ -42,3 +42,21 @@
     color: #FFFFFF !important;
     text-shadow: none !important;
 }
+
+/* REPÈRES DES ÉVÉNEMENTS : bleu profond */
+.tl-timemarker .tl-timemarker-content-container {
+    background-color: #173B70 !important;
+}
+
+/* Textes et dates des repères : blanc */
+.tl-timemarker .tl-timemarker-content-container,
+.tl-timemarker .tl-timemarker-content-container h2,
+.tl-timemarker .tl-timemarker-content-container h2.tl-headline,
+.tl-timemarker .tl-timemarker-content-container .tl-timemarker-text {
+    color: #FFFFFF !important;
+}
+
+/* Repère sélectionné */
+.tl-timemarker.tl-timemarker-active .tl-timemarker-content-container {
+    background-color: #5685E8 !important;
+}
