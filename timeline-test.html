@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saint-Chamond 2 Minutes d’Arrêt – Chronologie (test JSON)</title>
+  <link rel="stylesheet" href="sc2ma.css">
+  <link rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
+  <style>
+    html, body { margin:0; padding:0; width:100%; height:100%; }
+    body { display:flex; flex-direction:column; }
+    #sc2ma-filter { min-height:58px; display:flex; align-items:center; gap:12px; padding:8px 18px; box-sizing:border-box; background:#f3f5f8; color:#172b4d; font:16px Arial,sans-serif; }
+    #sc2ma-filter label { font-weight:600; }
+    #theme-select { min-width:260px; max-width:90%; padding:8px 10px; font-size:15px; border:1px solid #8795a8; border-radius:4px; background:white; color:#172b4d; }
+    #timeline-embed { width:100%; height:calc(100vh - 58px); flex:1; }
+    #status { padding:18px; font:15px Arial,sans-serif; }
+    @media(max-width:600px) { #sc2ma-filter { align-items:flex-start; flex-direction:column; gap:6px; } #theme-select { min-width:0; width:100%; } #timeline-embed { height:calc(100vh - 90px); } }
+  </style>
+</head>
+<body>
+  <div id="sc2ma-filter">
+    <label for="theme-select">Afficher un thème :</label>
+    <select id="theme-select">
+      <option value="Tous">Tous les événements</option>
+      <option>Monuments et édifices religieux</option>
+      <option>Hôtels particuliers</option>
+      <option>Cités ouvrières</option>
+      <option>Industrie</option>
+      <option>Commerces et services</option>
+      <option>Écoles et enseignement</option>
+      <option>Parcs et jardins</option>
+      <option>Transports</option>
+    </select>
+  </div>
+  <div id="status">Chargement de la chronologie…</div>
+  <div id="timeline-embed"></div>
+  <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
+  <script>
+    let timelineData = null;
+    let timelineInstance = null;
+    const statusEl = document.getElementById('status');
+    const themeSelect = document.getElementById('theme-select');
+
+    async function loadTimelineData() {
+      const response = await fetch('timeline-data.json.gz', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Impossible de charger les données (' + response.status + ').');
+      if (!('DecompressionStream' in window)) throw new Error('Ce navigateur ne prend pas en charge le chargement du fichier de données compressé.');
+      const decompressed = response.body.pipeThrough(new DecompressionStream('gzip'));
+      return await new Response(decompressed).json();
+    }
+
+    function showTimeline(theme) {
+      const events = theme === 'Tous'
+        ? timelineData.events
+        : timelineData.events.filter(event => Array.isArray(event.sc2ma_themes) && event.sc2ma_themes.includes(theme));
+
+      const dataForView = {
+        title: timelineData.title,
+        events: events
+      };
+      const container = document.getElementById('timeline-embed');
+      container.innerHTML = '';
+      timelineInstance = new TL.Timeline('timeline-embed', dataForView, {
+        language: 'fr',
+        timenav_height_percentage: 35
+      });
+      statusEl.textContent = events.length + ' événement(s) affiché(s).';
+    }
+
+    loadTimelineData()
+      .then(data => {
+        timelineData = data;
+        showTimeline(themeSelect.value);
+        themeSelect.addEventListener('change', () => showTimeline(themeSelect.value));
+      })
+      .catch(error => {
+        statusEl.textContent = 'Erreur : ' + error.message;
+        console.error(error);
+      });
+  </script>
+</body>
+</html>
